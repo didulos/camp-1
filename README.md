@@ -48,7 +48,7 @@ Skill을 만드는 법을 Skill로 배운다. 이것이 이 캠프의 방식이�
 | 1 | `day1-onboarding` | Claude Code 설치 + 7개 핵심 기능 (CLAUDE.md, Skill, MCP, Subagent, Agent Teams, Hook, Plugin) |
 | 2 | `day2-supplement-mcp` | MCP 딥다이브 — 개념 이해, 서버 설치, /mcp 명령어, 인기 서버, Plugin MCP |
 | 2 | `day2-create-context-sync-skill` | 나만의 Context Sync 스킬 만들기 — 도구 선택 → MCP/API 연결 → 병렬 수집 → 완성 |
-| 3 | *coming soon* | 요구사항 명확화 |
+| 3 | `day3-clarify` | 모호함을 명확함으로 — clarify:vague / unknown / metamedium 3종 마스터 + 나만의 통합 스킬 만들기 |
 | 4 | *coming soon* | 마무리 + subagent |
 | ... | | |
 | 7 | *coming soon* | 졸업 |
