@@ -33,8 +33,10 @@ npx skills add ai-native-camp/camp-1 --skill day2-create-context-sync-skill --ye
 ├── day1-onboarding/                  # 설치 + 7개 핵심 기능
 ├── day2-supplement-mcp/                        # MCP 딥다이브 (개념 ~ 서버 설치 ~ Plugin)
 ├── day2-create-context-sync-skill/   # 나만의 Context Sync 스킬 만들기
-├── day3-clarify/       # 요구사항 명확화
-├── day4-wrap/          # 마무리 + subagent
+├── day3-clarify/                 # 요구사항 명확화
+├── day4-wrap-and-analyze/        # 세션 마무리 + 병렬 서브에이전트 분석
+├── day5-fetch-and-digest/        # 콘텐츠 수집 + 합성
+├── day6-prd-submit/              # PRD 작성 + GitHub PR 제출
 ├── ...
 └── day7-graduation/
 ```
@@ -49,7 +51,9 @@ Skill을 만드는 법을 Skill로 배운다. 이것이 이 캠프의 방식이�
 | 2 | `day2-supplement-mcp` | MCP 딥다이브 — 개념 이해, 서버 설치, /mcp 명령어, 인기 서버, Plugin MCP |
 | 2 | `day2-create-context-sync-skill` | 나만의 Context Sync 스킬 만들기 — 도구 선택 → MCP/API 연결 → 병렬 수집 → 완성 |
 | 3 | `day3-clarify` | 모호함을 명확함으로 — clarify:vague / unknown / metamedium 3종 마스터 + 나만의 통합 스킬 만들기 |
-| 4 | *coming soon* | 마무리 + subagent |
+| 4 | `day4-wrap-and-analyze` | 세션 마무리 + 병렬 서브에이전트 분석 — my-session-wrap 스킬 직접 구축 |
+| 5 | `day5-fetch-and-digest` | 콘텐츠 수집 + 합성 — fetch-tweet / fetch-youtube / content-digest 3종 스킬 만들기 |
+| 6 | `day6-prd-submit` | PRD 작성 + 형식 검증 + GitHub PR 제출 |
 | ... | | |
 | 7 | *coming soon* | 졸업 |
 
