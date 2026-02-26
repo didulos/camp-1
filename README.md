@@ -2,7 +2,7 @@
 
 > 7일 후, 당신의 업무 방식은 영구적으로 바뀐다.
 
-비개발자를 위한 Claude Code 7일 집중 캠프. 2026-02-14 ~ 2026-02-21 (일요일 휴식), Naver D2SF.
+비개발자를 위한 Claude Code 7일 집중 캠프. 2026-02-14 ~ 2026-02-28 (일요일 휴식), Naver D2SF.
 
 ## 설치
 
@@ -55,7 +55,7 @@ Skill을 만드는 법을 Skill로 배운다. 이것이 이 캠프의 방식이�
 | 5 | `day5-fetch-and-digest` | 콘텐츠 수집 + 합성 — fetch-tweet / fetch-youtube / content-digest 3종 스킬 만들기 |
 | 6 | `day6-prd-submit` | PRD 작성 + 형식 검증 + GitHub PR 제출 |
 | ... | | |
-| 7 | *coming soon* | 졸업 |
+| 7 | `day7-graduation` | 졸업 — 7일간의 여정 마무리 + 커뮤니티 합류 |
 
 ## 캠프가 끝나면
 
