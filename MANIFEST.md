@@ -30,8 +30,9 @@
 - ✅ my-manifest
 - ✅ my-review-day
 - ✅ my-session-wrap
+- ✅ my-history-insight
 
-**총 8개**
+**총 9개**
 
 ---
 
@@ -55,3 +56,11 @@
 - fire-safety-automation.md
 
 **총 4개**
+
+---
+
+## 분석 결과 (Analysis)
+
+| 파일 | 생성일 | 내용 |
+|------|--------|------|
+| `session-insights.md` | 2026-02-26 | 세션 히스토리 분석 (25개 세션, 725개 메시지) |

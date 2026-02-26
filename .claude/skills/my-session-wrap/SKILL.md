@@ -107,7 +107,8 @@ Phase 1의 4개 결과를 순차적으로 검토하세요:
 
 ## 결과 통합 및 실행
 
-Phase 1 + Phase 2 결과를 하나의 목록으로 정리해 출력하세요:
+Phase 1 + Phase 2 결과를 아래 **정확한 포맷**으로 출력하세요.
+포맷을 임의로 변경하거나 표(table)로 대체하지 마세요.
 
 ```
 📋 오늘 세션 요약
@@ -126,14 +127,57 @@ Phase 1 + Phase 2 결과를 하나의 목록으로 정리해 출력하세요:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
-`AskUserQuestion`으로 사용자에게 실행할 작업을 선택받으세요:
+출력 후 **반드시** `AskUserQuestion`을 호출해 사용자에게 실행할 작업을 선택받으세요.
+사용자 선택 없이 자동으로 실행하지 마세요.
 
-> "위 항목 중 지금 바로 실행할 것을 선택해주세요."
->
-> 선택 옵션:
-> 1. 커밋 생성 (git add + commit)
-> 2. 문서 업데이트 (CLAUDE.md 등 수정)
-> 3. 자동화 스킬 생성
-> 4. 건너뛰기 (나중에 실행)
+```json
+AskUserQuestion({
+  "questions": [{
+    "question": "위 항목 중 지금 바로 실행할 것을 선택해주세요.",
+    "header": "실행 선택",
+    "options": [
+      {"label": "커밋 생성", "description": "git add + commit으로 오늘 변경사항 저장"},
+      {"label": "문서 업데이트", "description": "CLAUDE.md, README 등 문서 파일 수정"},
+      {"label": "자동화 스킬 생성", "description": "반복 작업을 스킬로 만들기"},
+      {"label": "건너뛰기", "description": "나중에 실행 (지금은 아무것도 하지 않음)"}
+    ],
+    "multiSelect": true
+  }]
+})
+```
 
 선택된 항목만 실행하고 결과를 보고하세요.
+
+---
+
+## 커밋 생성 (선택된 경우 실행)
+
+사용자가 "커밋 생성"을 선택했을 때 아래 순서로 실행하세요.
+
+```bash
+# 1. 변경 파일 확인
+git status
+
+# 2. 변경 내용 스테이징 (새 파일 포함)
+git add [변경된 파일들]  # -A 대신 파일명 명시 권장
+
+# 3. 커밋 메시지 형식 (한국어, Conventional Commits 스타일)
+# feat:  새 기능 추가
+# fix:   버그 수정
+# docs:  문서 변경
+# chore: 설정/빌드 변경
+git commit -m "$(cat <<'EOF'
+[타입]: [오늘 주요 변경 한 줄 요약]
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+EOF
+)"
+
+# 4. 커밋 확인
+git log --oneline -3
+```
+
+**커밋 메시지 예시:**
+- `feat: my-history-insight 스킬 + history_insight.py 추가`
+- `docs: CLAUDE.md Repository Structure + Scripts 섹션 업데이트`
+- `chore: my-session-wrap SKILL.md 커밋 명세 보강`
