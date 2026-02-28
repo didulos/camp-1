@@ -39,53 +39,23 @@ yt-dlp --write-auto-sub --sub-lang "ko,en" --skip-download \
 
 ### VTT → 순수 텍스트 정제
 
-추출된 VTT 파일에는 타임스탬프·번호·HTML 태그·중복 라인이 섞여 있다. Python 스크립트로 처리한다:
+추출된 VTT 파일에는 타임스탬프·번호·HTML 태그·중복 라인이 섞여 있다. 전용 스크립트로 처리한다:
 
-```python
-python3 - <<'EOF'
-import re, glob, os
-
-# yt-dlp가 /tmp/{id}.ko.vtt 또는 /tmp/{id}.en.vtt 형태로 생성한 파일을 찾는다
-# 수정시간 내림차순 정렬 → 가장 최근 파일 우선 선택
-vtt_files = sorted(glob.glob('/tmp/*.vtt'), key=os.path.getmtime, reverse=True)
-
-# 한국어 우선, 영어 차선
-vtt_file = next((f for f in vtt_files if '.ko.' in f), None) \
-        or next((f for f in vtt_files if '.en.' in f), None)
-
-if not vtt_file:
-    print("자막 파일을 찾을 수 없습니다.")
-    exit(1)
-
-with open(vtt_file, 'r') as f:
-    content = f.read()
-
-lines = content.split('\n')
-clean_lines = []
-prev = ''
-for line in lines:
-    line = re.sub(r'\d{2}:\d{2}:\d{2}[^\n]*', '', line)  # 타임스탬프 제거
-    line = re.sub(r'<[^>]+>', '', line)                   # HTML 태그 및 < 잔여 문자 제거
-    line = re.sub(r'^\d+$', '', line)                     # 자막 번호 제거
-    line = line.strip()
-    if not line or line in ('WEBVTT', 'Kind: captions', 'Language: ko', 'Language: en'):
-        continue
-    if line != prev:          # 인접 중복 라인 제거
-        clean_lines.append(line)
-        prev = line
-
-print(' '.join(clean_lines))
-EOF
+```bash
+python3 .claude/skills/my-fetch-youtube/scripts/vtt_clean.py
 ```
 
-각 단계의 역할:
-1. 타임스탬프 제거 (`00:00:00.000 --> 00:00:02.000` 형식)
-2. HTML 태그 및 `<` 잔여 문자 제거 (`<c>`, `<00:00>` 등)
-3. 자막 번호(숫자만 있는 줄) 제거
-4. WEBVTT 헤더·메타데이터 줄 제거
-5. **인접 중복 라인 제거** — VTT 특성상 같은 문장이 여러 번 등장하는 문제 해결
+스크립트 위치: `.claude/skills/my-fetch-youtube/scripts/vtt_clean.py`
 
-> sed 대신 Python을 사용하는 이유: sed는 줄 단위 처리라 이전 줄과의 비교(중복 제거)가 어렵다. Python은 `prev` 변수로 인접 중복을 정확히 제거한다.
+처리 단계:
+1. `/tmp/*.vtt` glob + 수정시간 역순 정렬 → 가장 최근 파일 선택 (한국어 우선)
+2. 타임스탬프 제거 (`00:00:00.000 --> 00:00:02.000` 형식)
+3. HTML 태그 및 `<` 잔여 문자 제거 (`<c>`, `<00:00>` 등)
+4. 자막 번호(숫자만 있는 줄) 제거
+5. WEBVTT 헤더·메타데이터 줄 제거
+6. **인접 중복 라인 제거** — VTT 특성상 같은 문장이 여러 번 등장하는 문제 해결
+
+> sed/awk 대신 Python을 사용하는 이유: WSL에서 `awk '!seen[$0]++'` 문법이 불안정하다. Python `prev` 변수 비교는 이식성이 높고 인접 중복을 정확히 제거한다.
 
 ### 자막 언어 우선순위
 
