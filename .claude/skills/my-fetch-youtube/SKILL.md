@@ -35,7 +35,7 @@ yt-dlp --write-auto-sub --sub-lang "ko,en" --skip-download \
 | `--sub-lang "ko,en"` | 한국어 우선, 영어 차선 |
 | `--skip-download` | 영상 파일 다운로드 안 함 |
 | `--convert-subs vtt` | VTT 형식으로 변환 |
-| `-o "%(title)s"` | 영상 제목을 파일명으로 사용 |
+| `-o "/tmp/%(id)s"` | 영상 ID를 파일명으로 사용 (충돌 방지, /tmp에 저장) |
 
 ### VTT → 순수 텍스트 정제
 
