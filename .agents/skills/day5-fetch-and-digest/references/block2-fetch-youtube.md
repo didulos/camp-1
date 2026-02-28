@@ -99,11 +99,13 @@ YouTube 자막 추출의 핵심 부분입니다.
 SKILL.md에 자막 추출 섹션을 추가해줘.
 
 1. yt-dlp로 자막 추출하는 명령어:
-   yt-dlp --write-auto-sub --sub-lang "ko,en" --skip-download --convert-subs vtt -o "%(title)s" "{URL}"
+   yt-dlp --write-auto-sub --sub-lang "ko,en" --skip-download --convert-subs vtt -o "/tmp/%(id)s" "{URL}"
+   (영상 ID를 파일명으로 → 특수문자 충돌 방지, /tmp에 저장)
 
-2. VTT 자막을 순수 텍스트로 정제하는 sed 파이프라인도 포함해줘:
-   sed -E 's/^[0-9]+$//' | sed -E 's/[0-9]{2}:[0-9]{2}:[0-9]{2}.*//g' | sed -E 's/<[^>]+>//g' | tr -s '\n' | grep -v '^$'
-   (번호 제거 → 타임스탬프 제거 → 웹 형식 표시 제거 → 빈 줄 정리)
+2. VTT 자막을 순수 텍스트로 정제하는 스크립트:
+   python3 .claude/skills/my-fetch-youtube/scripts/vtt_clean.py
+   (타임스탬프 제거 → HTML 태그 제거 → 인접 중복 제거)
+   ※ sed/awk 대신 Python을 쓰는 이유: WSL에서 awk '!seen[$0]++' 문법이 불안정하다.
 
 3. 자막 언어 우선순위:
    한국어 수동 > 영어 수동 > 한국어 자동 > 영어 자동
