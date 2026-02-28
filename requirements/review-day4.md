@@ -257,3 +257,8 @@ Day 4: 세션 정리 자동화 스킬 제작
 # 스킬 실행 검증
 /session-analyzer
 ```
+ ## 실전 메모 (2026-02-26 직접 사용 후 추가)
+  - SKILL.md에 커밋 명세 섹션이 없으면 "커밋 생성" 선택 후 실행 방식이 매번 달라짐
+  - .agents/skills/는 .claude/skills/의 배포 스냅샷 — 수정 시 두 곳 동기화 필요
+  - CLAUDE.md가 .gitignore에 있어 커밋 대상 아님 (로컬 전용 파일)
+  

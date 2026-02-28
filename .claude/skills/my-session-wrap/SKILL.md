@@ -62,7 +62,7 @@ description: 세션 종료 시 작업 정리, 문서 업데이트, 학습 기록
 
 ```bash
 git status
-git diff --stat
+git diff --stat HEAD~3 2>/dev/null || git diff --stat
 ```
 
 결과를 바탕으로 아래 항목을 파악하세요:
@@ -70,13 +70,26 @@ git diff --stat
 - **새로 생성된 파일**: 추가된 파일 목록
 - **삭제된 파일**: 제거된 파일 목록
 
-변경 내용을 한 줄로 요약한 뒤 Phase 1로 진행하세요.
+변경 내용을 한 줄로 요약한 뒤 아래 Session Summary를 작성하세요.
+
+---
+
+## Session Summary 작성
+
+git status/diff 결과를 바탕으로 템플릿을 채운다. **이 요약을 Phase 1의 4개 에이전트 모두에게 전달한다.**
+
+```
+Session Summary:
+- Work: [오늘 수행한 주요 작업 2-3줄]
+- Files: [생성/수정된 파일 목록]
+- Decisions: [내린 주요 결정]
+```
 
 ---
 
 ## Phase 1: 병렬 분석
 
-아래 4개 에이전트를 **동시에(병렬로)** 실행하세요. 각 결과를 별도로 저장하세요.
+아래 4개 에이전트를 **한 메시지에서 4개의 Task 호출로 동시에(병렬로)** 실행하세요. 위에서 작성한 Session Summary를 각 에이전트 프롬프트에 함께 전달하세요. 각 결과를 별도로 저장하세요.
 
 **에이전트 1 — doc-updater**
 > CLAUDE.md, README 등 문서 파일을 읽고, 오늘 변경된 내용을 기준으로 업데이트가 필요한 항목을 탐색한다. 업데이트 대상 파일명과 수정이 필요한 내용을 목록으로 반환한다.
@@ -96,8 +109,26 @@ git diff --stat
 
 **에이전트 — duplicate-checker**
 
-Phase 1의 4개 결과를 순차적으로 검토하세요:
-- **완전 중복** → 하나를 제거
+Phase 1 결과를 아래 형식으로 전달하고 순차적으로 검증하세요:
+
+```
+Phase 1 결과:
+
+## doc-updater 제안:
+[doc-updater 결과]
+
+## automation-scout 제안:
+[automation-scout 결과]
+
+## learning-extractor 결과:
+[learning-extractor 결과]
+
+## followup-suggester 제안:
+[followup-suggester 결과]
+```
+
+검증 기준:
+- **완전 중복** → 하나를 제거 (이미 CLAUDE.md에 있는 내용, 기존 스킬과 동일한 자동화)
 - **부분 중복** → 합쳐서 하나로 병합
 - **고유 항목** → 그대로 유지
 
@@ -181,3 +212,32 @@ git log --oneline -3
 - `feat: my-history-insight 스킬 + history_insight.py 추가`
 - `docs: CLAUDE.md Repository Structure + Scripts 섹션 업데이트`
 - `chore: my-session-wrap SKILL.md 커밋 명세 보강`
+
+---
+
+## 사용 방법 (Arguments)
+
+| 호출 방식 | 동작 |
+|----------|------|
+| `/wrap` | 전체 대화형 워크플로우 (분석 → 선택 → 실행) |
+| `/wrap "feat: ..."` | 분석 없이 바로 커밋 메시지로 커밋 생성 |
+
+**빠른 커밋 예시:**
+```
+/wrap "feat: my-fetch-youtube 임시파일 경로 + 언어 감지 분기 개선"
+```
+→ Phase 1/2 분석 생략, 바로 git add + commit 실행
+
+---
+
+## 언제 사용할까
+
+**사용 권장:**
+- 의미 있는 작업 세션이 끝날 때
+- 다른 프로젝트로 전환하기 전
+- 기능 완성 또는 버그 수정 완료 후
+
+**생략해도 되는 경우:**
+- 코드 읽기/탐색만 한 짧은 세션
+- 변경사항이 없는 경우
+- 간단한 일회성 질문만 한 경우
