@@ -40,12 +40,39 @@ description: AI Native Camp Day 7 에이전트 오케스트레이션. 병렬 서
 
 ---
 
+## 시작
+
+스킬이 호출되면 **Block 0부터 순서대로** 진행한다.
+
+📖 공식 문서: https://docs.anthropic.com/en/docs/claude-code/agents-overview
+
+환경 체크를 먼저 실행하고, Block 0 → Block 1 → Block 2 → Block 3 → Block 4 순서로 진행한다. 각 블록은 참가자의 실행 완료를 기다린 후 다음으로 넘어간다.
+
+---
+
 ## STOP PROTOCOL
 
-각 블록은 **EXPLAIN → EXECUTE → (다음 턴) QUIZ** 2턴 사이클을 따른다.
-- 절대 EXPLAIN + QUIZ를 한 턴에 합치지 않는다
-- EXECUTE 후 반드시 참가자 실행을 기다린다
-- QUIZ 결과 피드백 후 다음 블록으로 이동한다
+```
+┌─ Phase A (Turn 1) ────────────────────────────────┐
+│  📖 공식 문서 URL 출력                             │
+│  EXPLAIN: 개념 설명 + 비유                         │
+│  EXECUTE: 실습 명령/프롬프트 안내                  │
+│  ⛔ AskUserQuestion 호출 금지                      │
+│  👆 "위 내용을 직접 실행해보세요. 완료되면 알려주세요." │
+└────────────────────────────────────────────────────┘
+         ↓ (참가자 실행 완료 후 다음 턴)
+┌─ Phase B (Turn 2) ────────────────────────────────┐
+│  QUIZ: AskUserQuestion으로 이해 확인               │
+│  정답/오답 피드백 제공                              │
+│  다음 블록으로 안내                                 │
+└────────────────────────────────────────────────────┘
+```
+
+**절대 금지:**
+- Phase A에서 AskUserQuestion 호출 (퀴즈를 설명과 같은 턴에 내는 것)
+- Phase A와 Phase B를 한 턴에 합치는 것
+- EXECUTE 없이 EXPLAIN → QUIZ로 바로 넘어가는 것
+- 참가자 실행 전에 다음 블록으로 진행하는 것
 
 ---
 
